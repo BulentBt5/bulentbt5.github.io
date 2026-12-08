@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BengiSoftware — MKV Extractor Pro, XVault &amp; Technical Localization</title>
+  <meta name="description" content="BengiSoftware by Bulent Bengi: fast, lossless, privacy-friendly Windows &amp; Chrome tools including MKV Extractor Pro (Tauri/Rust) and XVault (X/Twitter bulk media downloader)." />
+  <meta name="keywords" content="BengiSoftware, MKV Extractor Pro, XVault, MKV extractor, MP4 extractor, lossless subtitle extractor, FFmpeg GUI, Chrome extension, X media downloader, Twitter bookmarks downloader, technical localization" />
+  <meta name="author" content="Bulent Bengi (BengiSoftware)" />
+  <link rel="canonical" href="https://bulentbt5.github.io/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bulentbt5.github.io/" />
+  <meta property="og:title" content="BengiSoftware — MKV Extractor Pro &amp; XVault" />
+  <meta property="og:description" content="Fast, clean, privacy-friendly desktop &amp; browser tools crafted with Rust, Tauri, and TypeScript." />
+  <meta property="og:image" content="https://github.com/user-attachments/assets/4abf5d64-d647-4945-bc3d-b47ecbaeeb47" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BengiSoftware — MKV Extractor Pro &amp; XVault" />
+  <meta name="twitter:description" content="Lossless MKV/MP4 track extractor for Windows and original-quality X/Twitter media downloader for Chrome." />
+  <meta name="twitter:image" content="https://github.com/user-attachments/assets/4abf5d64-d647-4945-bc3d-b47ecbaeeb47" />
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MKV Extractor Pro",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "MultimediaApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://github.com/BulentBt5/mkv-extractor-pro",
+        "downloadUrl": "https://github.com/BulentBt5/mkv-extractor-pro/releases/latest",
+        "author": { "@type": "Person", "name": "Bulent Bengi" },
+        "description": "Modern, lossless MKV and MP4 track extractor built with Tauri and Rust. Extract video, audio, subtitles, chapters, attachments, and embedded PNG/JPG cover art without re-encoding."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "XVault",
+        "operatingSystem": "Windows, macOS, Linux (Google Chrome)",
+        "applicationCategory": "BrowserApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://github.com/BulentBt5/XVault",
+        "downloadUrl": "https://github.com/BulentBt5/XVault/releases/latest",
+        "author": { "@type": "Person", "name": "Bulent Bengi" },
+        "description": "Chrome Manifest V3 extension to bulk-download original-quality photos, MP4 videos, and GIFs from X (Twitter) profiles, Bookmarks, and Likes with pause/resume, deduplication, and JSON backup."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elev: #111114;
+      --bg-card: #141418;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(59, 130, 246, 0.45);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-subtle: #71717a;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(37, 99, 235, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --amber: #d97706;
+      --shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover { color: var(--text); background: var(--border); }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--border-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 44px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #3b82f6, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .stat-chip strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section */
+    section { padding: 36px 0; }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Product Cards */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .nav-link.hide-sm { display: none; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-tag {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+    }
+    .badge.version { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+    .badge.downloads { color: var(--green); background: var(--green-soft); border-color: transparent; }
+
+    .preview-box {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b0b0e;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-placeholder {
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.22), transparent 60%),
+                  radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.16), transparent 60%),
+                  #0d1117;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #e4e4e7;
+    }
+
+    .preview-placeholder .big-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      flex: 1;
+      min-width: 150px;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); }
+
+    /* Localization Grid */
+    .l10n-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .l10n-grid { grid-template-columns: 1fr; }
+    }
+
+    .l10n-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .l10n-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .l10n-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Support Banner */
+    .support-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--bg-card)), var(--bg-card));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .support-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .support-box p { font-size: 14px; color: var(--text-muted); max-width: 580px; }
+
+    .btn-coffee {
+      background: #ffdd00;
+      color: #111827;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-coffee:hover { opacity: 0.92; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">B</span>
+        <span>BengiSoftware</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#products" class="nav-link hide-sm" data-i18n="nav_products">Products</a>
+        <a href="#localization" class="nav-link hide-sm" data-i18n="nav_l10n">Localization</a>
+        <a href="https://github.com/BulentBt5" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+        <button id="langToggle" class="pill-btn" type="button">TR</button>
+        <button id="themeToggle" class="pill-btn" type="button" aria-label="Toggle Theme">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" data-i18n="hero_badge">Freeware • Fast • Privacy-First Tools</div>
+      <h1>
+        <span data-i18n="hero_title_accent">Precision Tools</span>
+        <span style="-webkit-text-fill-color: var(--text); background: none;" data-i18n="hero_title_rest">for Media &amp; Web</span>
+      </h1>
+      <p data-i18n="hero_sub">
+        Desktop and browser utilities crafted by Bulent Bengi with Rust, Tauri, and TypeScript — focused on speed, lossless quality, and clean design.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <span data-i18n="stat_downloads">Total Downloads:</span>
+          <strong id="totalDownloads">119+</strong>
+        </div>
+        <div class="stat-chip">
+          <span data-i18n="stat_price">Price:</span>
+          <strong data-i18n="stat_free">100% Free</strong>
+        </div>
+        <div class="stat-chip">
+          <span data-i18n="stat_privacy">Telemetry:</span>
+          <strong data-i18n="stat_zero">Zero Tracking</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 class="section-title" data-i18n="products_title">Featured Software</h2>
+      <p class="section-sub" data-i18n="products_sub">Directly download the latest signed releases from GitHub.</p>
+
+      <div class="products-grid">
+        <!-- MKV Extractor Pro -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>MKV Extractor Pro</h3>
+              <div class="card-tag">Windows 10/11 (x64) • Tauri + Rust + FFmpeg</div>
+            </div>
+          </div>
+
+          <div class="badges">
+            <span class="badge version" id="mkv-version">v1.2.2</span>
+            <span class="badge downloads" id="mkv-downloads">96 downloads</span>
+            <span class="badge" id="mkv-stars">★ 3</span>
+          </div>
+
+          <div class="preview-box">
+            <img src="https://github.com/user-attachments/assets/4abf5d64-d647-4945-bc3d-b47ecbaeeb47" alt="MKV Extractor Pro interface screenshot" loading="lazy" />
+          </div>
+
+          <p class="card-desc" data-i18n="mkv_desc">
+            Modern, lossless MKV &amp; MP4 track extractor. Demux video, audio, subtitles, chapters, attachments, and embedded PNG/JPG cover art without re-encoding.
+          </p>
+
+          <ul class="features">
+            <li data-i18n="mkv_f1">Lossless extraction with embedded FFmpeg &amp; real-time progress bar</li>
+            <li data-i18n="mkv_f2">Batch queue, folder drag &amp; drop, and Windows right-click menu integration</li>
+            <li data-i18n="mkv_f3">8 languages, automatic Dark/Light sync &amp; built-in auto-updater</li>
+          </ul>
+
+          <div class="card-actions">
+            <a id="mkv-download-btn" href="https://github.com/BulentBt5/mkv-extractor-pro/releases/latest" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_download_win">
+              Download for Windows
+            </a>
+            <a href="https://github.com/BulentBt5/mkv-extractor-pro" target="_blank" rel="noopener" class="btn btn-secondary">
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- XVault -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>XVault</h3>
+              <div class="card-tag">Google Chrome • Manifest V3 Extension</div>
+            </div>
+          </div>
+
+          <div class="badges">
+            <span class="badge version" id="xv-version">v1.12.0</span>
+            <span class="badge downloads" id="xv-downloads">23 downloads</span>
+            <span class="badge" id="xv-stars">★ 1</span>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-placeholder">
+              <div class="big-icon">X</div>
+              <strong style="font-size:17px;">XVault Media Archiver</strong>
+              <span style="font-size:12.5px; color:#a1a1aa; max-width:290px;" data-i18n="xv_visual">
+                Original-quality Photos, MP4 Videos &amp; GIFs from Profiles, Bookmarks &amp; Likes
+              </span>
+            </div>
+          </div>
+
+          <p class="card-desc" data-i18n="xv_desc">
+            Chrome Manifest V3 extension to bulk-download original-quality photos, MP4 videos, and GIFs from X (Twitter) profiles, Bookmarks, and Likes.
+          </p>
+
+          <ul class="features">
+            <li data-i18n="xv_f1">Original-resolution media archiving with automatic deduplication</li>
+            <li data-i18n="xv_f2">Pause/resume download queue and full JSON metadata backup</li>
+            <li data-i18n="xv_f3">100% local execution in your browser — no external servers</li>
+          </ul>
+
+          <div class="card-actions">
+            <a id="xv-download-btn" href="https://github.com/BulentBt5/XVault/releases/latest" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_download_chrome">
+              Download Extension
+            </a>
+            <a href="https://github.com/BulentBt5/XVault" target="_blank" rel="noopener" class="btn btn-secondary">
+              GitHub
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="localization">
+      <h2 class="section-title" data-i18n="l10n_title">Technical Localization (L10n)</h2>
+      <p class="section-sub" data-i18n="l10n_sub">Selected open-source and commercial media software localized for Turkish users.</p>
+
+      <div class="l10n-grid">
+        <div class="l10n-card">
+          <h4><a href="https://handbrake.fr/" target="_blank" rel="noopener">HandBrake ↗</a></h4>
+          <p data-i18n="l10n_hb">Turkish UI &amp; Technical Documentation Lead for the open-source video transcoder.</p>
+        </div>
+        <div class="l10n-card">
+          <h4><a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB ↗</a></h4>
+          <p data-i18n="l10n_tmdb">Core platform and system localization contributor for The Movie Database.</p>
+        </div>
+        <div class="l10n-card">
+          <h4>Mirillis Action!</h4>
+          <p data-i18n="l10n_action">UI optimization and technical terminology refinement for the Turkish market.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="support-box">
+        <div>
+          <h3 data-i18n="support_title">Support Independent Freeware</h3>
+          <p data-i18n="support_desc">
+            All BengiSoftware apps are free and ad-free. If MKV Extractor Pro or XVault saved you time, consider buying me a coffee to support future updates.
+          </p>
+        </div>
+        <a href="https://buymeacoffee.com/bulentbengi" target="_blank" rel="noopener" class="btn-coffee">
+          ☕ <span data-i18n="support_btn">Buy Me A Coffee</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>BengiSoftware</strong> © 2026 Bulent Bengi — All Rights Reserved.</div>
+      <div class="footer-links">
+        <a href="https://github.com/BulentBt5" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/bülent-ertav-922275145" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://buymeacoffee.com/bulentbengi" target="_blank" rel="noopener">Buy Me A Coffee</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const i18n = {
+      en: {
+        nav_products: "Products",
+        nav_l10n: "Localization",
+        hero_badge: "Freeware • Fast • Privacy-First Tools",
+        hero_title_accent: "Precision Tools",
+        hero_title_rest: "for Media & Web",
+        hero_sub: "Desktop and browser utilities crafted by Bulent Bengi with Rust, Tauri, and TypeScript — focused on speed, lossless quality, and clean design.",
+        stat_downloads: "Total Downloads:",
+        stat_price: "Price:",
+        stat_free: "100% Free",
+        stat_privacy: "Telemetry:",
+        stat_zero: "Zero Tracking",
+        products_title: "Featured Software",
+        products_sub: "Directly download the latest signed releases from GitHub.",
+        mkv_desc: "Modern, lossless MKV & MP4 track extractor. Demux video, audio, subtitles, chapters, attachments, and embedded PNG/JPG cover art without re-encoding.",
+        mkv_f1: "Lossless extraction with embedded FFmpeg & real-time progress bar",
+        mkv_f2: "Batch queue, folder drag & drop, and Windows right-click menu integration",
+        mkv_f3: "8 languages, automatic Dark/Light sync & built-in auto-updater",
+        btn_download_win: "Download for Windows",
+        xv_visual: "Original-quality Photos, MP4 Videos & GIFs from Profiles, Bookmarks & Likes",
+        xv_desc: "Chrome Manifest V3 extension to bulk-download original-quality photos, MP4 videos, and GIFs from X (Twitter) profiles, Bookmarks, and Likes.",
+        xv_f1: "Original-resolution media archiving with automatic deduplication",
+        xv_f2: "Pause/resume download queue and full JSON metadata backup",
+        xv_f3: "100% local execution in your browser — no external servers",
+        btn_download_chrome: "Download Extension",
+        l10n_title: "Technical Localization (L10n)",
+        l10n_sub: "Selected open-source and commercial media software localized for Turkish users.",
+        l10n_hb: "Turkish UI & Technical Documentation Lead for the open-source video transcoder.",
+        l10n_tmdb: "Core platform and system localization contributor for The Movie Database.",
+        l10n_action: "UI optimization and technical terminology refinement for the Turkish market.",
+        support_title: "Support Independent Freeware",
+        support_desc: "All BengiSoftware apps are free and ad-free. If MKV Extractor Pro or XVault saved you time, consider buying me a coffee to support future updates.",
+        support_btn: "Buy Me A Coffee",
+        dl_word: "downloads"
+      },
+      tr: {
+        nav_products: "Ürünler",
+        nav_l10n: "Yerelleştirme",
+        hero_badge: "Ücretsiz • Hızlı • Gizlilik Odaklı Araçlar",
+        hero_title_accent: "Medya ve Web İçin",
+        hero_title_rest: "Modern Araçlar",
+        hero_sub: "Bülent Bengi tarafından Rust, Tauri ve TypeScript ile geliştirilen; hız, kayıpsız kalite ve sade tasarım odaklı masaüstü ve tarayıcı yazılımları.",
+        stat_downloads: "Toplam İndirme:",
+        stat_price: "Fiyat:",
+        stat_free: "%100 Ücretsiz",
+        stat_privacy: "Telemetri:",
+        stat_zero: "Sıfır İzleme",
+        products_title: "Öne Çıkan Yazılımlar",
+        products_sub: "En güncel ve imzalı sürümleri doğrudan GitHub üzerinden indirin.",
+        mkv_desc: "Modern ve kayıpsız MKV/MP4 parça ayıklayıcı. Video, ses, altyazı, bölüm (XML), eklenti ve gömülü PNG/JPG kapak resimlerini yeniden kodlamadan ayıklayın.",
+        mkv_f1: "Dahili FFmpeg ile kayıpsız ayıklama ve gerçek zamanlı ilerleme çubuğu",
+        mkv_f2: "Toplu kuyruk, klasör sürükle-bırak ve Windows sağ tık menüsü entegrasyonu",
+        mkv_f3: "8 dil desteği, sistemle uyumlu koyu/açık tema ve otomatik güncelleyici",
+        btn_download_win: "Windows İçin İndir",
+        xv_visual: "Profiller, Yer İşaretleri ve Beğenilerden Orijinal Kalite Fotoğraf, MP4 ve GIF",
+        xv_desc: "X (Twitter) profilleri, Yer İşaretleri ve Beğenilerden orijinal kalitede fotoğraf, MP4 video ve GIF'leri toplu indiren Chrome Manifest V3 eklentisi.",
+        xv_f1: "Otomatik tekilleştirme ile orijinal çözünürlükte medya arşivleme",
+        xv_f2: "Duraklat/devam et kuyruğu ve tam JSON üstveri yedeği",
+        xv_f3: "Tarayıcınızda %100 yerel çalışır — harici sunucu kullanmaz",
+        btn_download_chrome: "Eklentiyi İndir",
+        l10n_title: "Teknik Yerelleştirme (L10n)",
+        l10n_sub: "Türkçe kullanıcılar için yerelleştirilen öne çıkan açık kaynak ve medya yazılımları.",
+        l10n_hb: "Açık kaynaklı video dönüştürücüsü için Türkçe arayüz ve teknik dokümantasyon lideri.",
+        l10n_tmdb: "The Movie Database için çekirdek platform ve sistem yerelleştirme katkıcısı.",
+        l10n_action: "Türkiye pazarı için arayüz optimizasyonu ve teknik terim düzenlemeleri.",
+        support_title: "Bağımsız Ücretsiz Yazılımları Destekleyin",
+        support_desc: "Tüm BengiSoftware uygulamaları ücretsiz ve reklamsızdır. MKV Extractor Pro veya XVault size zaman kazandırdıysa yeni güncellemeler için destek olabilirsiniz.",
+        support_btn: "Kahve Ismarla",
+        dl_word: "indirme"
+      }
+    };
+
+    let currentLang = (navigator.language || "en").toLowerCase().startsWith("tr") ? "tr" : "en";
+    let statsCache = { mkvDl: 96, xvDl: 23 };
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langToggle").textContent = lang === "en" ? "TR" : "EN";
+      document.getElementById("mkv-downloads").textContent = `${statsCache.mkvDl} ${dict.dl_word}`;
+      document.getElementById("xv-downloads").textContent = `${statsCache.xvDl} ${dict.dl_word}`;
+    }
+
+    const themeBtn = document.getElementById("themeToggle");
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeBtn.textContent = theme === "dark" ? "☀" : "☾";
+      localStorage.setItem("bs_theme", theme);
+    }
+
+    const savedTheme = localStorage.getItem("bs_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    setTheme(savedTheme);
+    applyLang(currentLang);
+
+    themeBtn.addEventListener("click", () => {
+      setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLang(currentLang === "en" ? "tr" : "en");
+    });
+
+    // Live GitHub stats hydration
+    async function loadRepoStats(repo, versionEl, dlEl, starsEl, cacheKey) {
+      try {
+        const [repoRes, relRes] = await Promise.all([
+          fetch(`https://api.github.com/repos/BulentBt5/${repo}`),
+          fetch(`https://api.github.com/repos/BulentBt5/${repo}/releases?per_page=30`)
+        ]);
+        if (repoRes.ok) {
+          const repoData = await repoRes.json();
+          if (typeof repoData.stargazers_count === "number") {
+            document.getElementById(starsEl).textContent = `★ ${repoData.stargazers_count}`;
+          }
+        }
+        if (relRes.ok) {
+          const releases = await relRes.json();
+          if (Array.isArray(releases) && releases.length > 0) {
+            if (releases[0].tag_name) {
+              document.getElementById(versionEl).textContent = releases[0].tag_name;
+            }
+            const total = releases.reduce((sum, r) =>
+              sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0), 0);
+            statsCache[cacheKey] = total;
+            document.getElementById(dlEl).textContent = `${total} ${i18n[currentLang].dl_word}`;
+            document.getElementById("totalDownloads").textContent = `${statsCache.mkvDl + statsCache.xvDl}+`;
+          }
+        }
+      } catch {
+        // Keep graceful fallback values
+      }
+    }
+
+    loadRepoStats("mkv-extractor-pro", "mkv-version", "mkv-downloads", "mkv-stars", "mkvDl");
+    loadRepoStats("XVault", "xv-version", "xv-downloads", "xv-stars", "xvDl");
+  </script>
+</body>
+</html>
