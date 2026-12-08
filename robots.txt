@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bulentbt5.github.io/sitemap.xml
