@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BengiSoftware — MKV Extractor Pro, XVault &amp; Technical Localization</title>
-  <meta name="description" content="BengiSoftware by Bulent Bengi: fast, lossless, privacy-friendly Windows &amp; Chrome tools including MKV Extractor Pro (Tauri/Rust) and XVault (X/Twitter bulk media downloader)." />
-  <meta name="keywords" content="BengiSoftware, MKV Extractor Pro, XVault, MKV extractor, MP4 extractor, lossless subtitle extractor, FFmpeg GUI, Chrome extension, X media downloader, Twitter bookmarks downloader, technical localization" />
+  <title>BengiSoftware — MKV Extractor Pro, XVault, IG Downloader Pro &amp; Technical Localization</title>
+  <meta name="description" content="BengiSoftware by Bulent Bengi: fast, lossless, privacy-friendly Windows &amp; Chrome tools including MKV Extractor Pro (Tauri/Rust), XVault (X/Twitter bulk media downloader), and IG Downloader Pro (Instagram media downloader)." />
+  <meta name="keywords" content="BengiSoftware, MKV Extractor Pro, XVault, IG Downloader Pro, MKV extractor, MP4 extractor, lossless subtitle extractor, FFmpeg GUI, Chrome extension, X media downloader, Twitter bookmarks downloader, Instagram media downloader, Instagram Reels downloader, technical localization" />
   <meta name="author" content="Bulent Bengi (BengiSoftware)" />
   <link rel="canonical" href="https://bulentbt5.github.io/" />
   <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/58049510?s=400&u=bb4d2fca38c233819ceab7aaf6557859f1d2e198&v=4" />
@@ -14,12 +14,12 @@
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bulentbt5.github.io/" />
-  <meta property="og:title" content="BengiSoftware — MKV Extractor Pro &amp; XVault" />
+  <meta property="og:title" content="BengiSoftware — MKV Extractor Pro, XVault &amp; IG Downloader Pro" />
   <meta property="og:description" content="Fast, clean, privacy-friendly desktop &amp; browser tools crafted with Rust, Tauri, and TypeScript." />
   <meta property="og:image" content="https://github.com/user-attachments/assets/4abf5d64-d647-4945-bc3d-b47ecbaeeb47" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BengiSoftware — MKV Extractor Pro &amp; XVault" />
-  <meta name="twitter:description" content="Lossless MKV/MP4 track extractor for Windows and original-quality X/Twitter media downloader for Chrome." />
+  <meta name="twitter:title" content="BengiSoftware — MKV Extractor Pro, XVault &amp; IG Downloader Pro" />
+  <meta name="twitter:description" content="Lossless MKV/MP4 track extractor for Windows, plus original-quality X/Twitter and Instagram media downloaders for Chrome." />
   <meta name="twitter:image" content="https://github.com/user-attachments/assets/4abf5d64-d647-4945-bc3d-b47ecbaeeb47" />
 
   <!-- Structured Data (SEO) -->
@@ -48,6 +48,17 @@
         "downloadUrl": "https://github.com/BulentBt5/XVault/releases/latest",
         "author": { "@type": "Person", "name": "Bulent Bengi" },
         "description": "Chrome Manifest V3 extension to bulk-download original-quality photos, MP4 videos, and GIFs from X (Twitter) profiles, Bookmarks, and Likes with pause/resume, deduplication, and JSON backup."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "IG Downloader Pro",
+        "operatingSystem": "Windows, macOS, Linux (Google Chrome)",
+        "applicationCategory": "BrowserApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://github.com/BulentBt5/IG-Downloader-Pro",
+        "downloadUrl": "https://github.com/BulentBt5/IG-Downloader-Pro/releases/latest",
+        "author": { "@type": "Person", "name": "Bulent Bengi" },
+        "description": "Chrome Manifest V3 extension to download original-resolution photos, MP4 videos, Reels, Stories, Highlights, and carousel posts from Instagram individually or in bulk across full profiles and Saved Collections."
       }
     ]
   }
@@ -102,7 +113,7 @@
     a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1080px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -269,11 +280,15 @@
     /* Product Cards */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 980px) {
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
       .products-grid { grid-template-columns: 1fr; }
       .nav-link.hide-sm { display: none; }
     }
@@ -433,7 +448,7 @@
       background: var(--accent);
       color: #fff;
       flex: 1;
-      min-width: 150px;
+      min-width: 130px;
     }
     .btn-primary:hover { opacity: 0.92; }
 
@@ -550,7 +565,7 @@
       <div class="hero-stats">
         <div class="stat-chip">
           <span data-i18n="stat_downloads">Total Downloads:</span>
-          <strong id="totalDownloads">119+</strong>
+          <strong id="totalDownloads">123+</strong>
         </div>
         <div class="stat-chip">
           <span data-i18n="stat_price">Price:</span>
@@ -651,6 +666,45 @@
             </a>
           </div>
         </article>
+
+        <!-- IG Downloader Pro -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>IG Downloader Pro</h3>
+              <div class="card-tag">Google Chrome • Manifest V3 Extension</div>
+            </div>
+          </div>
+
+          <div class="badges">
+            <span class="badge version" id="ig-version">v2.5.0</span>
+            <span class="badge downloads" id="ig-downloads">4 downloads</span>
+            <span class="badge" id="ig-stars">★ 0</span>
+          </div>
+
+          <div class="preview-box">
+            <img src="https://raw.githubusercontent.com/BulentBt5/IG-Downloader-Pro/main/docs/screenshots/01-sidepanel-grid-dark.png" alt="IG Downloader Pro interface screenshot" loading="lazy" />
+          </div>
+
+          <p class="card-desc" data-i18n="ig_desc">
+            Chrome Manifest V3 extension to download original-resolution photos, MP4 videos, Reels, Stories, Highlights, and carousels from Instagram — individually or in bulk.
+          </p>
+
+          <ul class="features">
+            <li data-i18n="ig_f1">1-click single, carousel, Reels, Story &amp; full profile / Saved Collection bulk downloads</li>
+            <li data-i18n="ig_f2">Direct Folder Write (zero extension conflict), live Side Panel &amp; checkpoint resume</li>
+            <li data-i18n="ig_f3">Automatic deduplication, English/Turkish UI &amp; 100% local private execution</li>
+          </ul>
+
+          <div class="card-actions">
+            <a id="ig-download-btn" href="https://github.com/BulentBt5/IG-Downloader-Pro/releases/latest" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_download_chrome">
+              Download Extension
+            </a>
+            <a href="https://github.com/BulentBt5/IG-Downloader-Pro" target="_blank" rel="noopener" class="btn btn-secondary">
+              GitHub
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -679,7 +733,7 @@
         <div>
           <h3 data-i18n="support_title">Support Independent Freeware</h3>
           <p data-i18n="support_desc">
-            All BengiSoftware apps are free and ad-free. If MKV Extractor Pro or XVault saved you time, consider buying me a coffee to support future updates.
+            All BengiSoftware apps are free and ad-free. If MKV Extractor Pro, XVault, or IG Downloader Pro saved you time, consider buying me a coffee to support future updates.
           </p>
         </div>
         <a href="https://buymeacoffee.com/bulentbengi" target="_blank" rel="noopener" class="btn-coffee">
@@ -724,6 +778,10 @@
         xv_f1: "Original-resolution media archiving with automatic deduplication",
         xv_f2: "Pause/resume download queue and full JSON metadata backup",
         xv_f3: "100% local execution in your browser — no external servers",
+        ig_desc: "Chrome Manifest V3 extension to download original-resolution photos, MP4 videos, Reels, Stories, Highlights, and carousels from Instagram — individually or in bulk.",
+        ig_f1: "1-click single, carousel, Reels, Story & full profile / Saved Collection bulk downloads",
+        ig_f2: "Direct Folder Write (zero extension conflict), live Side Panel & checkpoint resume",
+        ig_f3: "Automatic deduplication, English/Turkish UI & 100% local private execution",
         btn_download_chrome: "Download Extension",
         l10n_title: "Technical Localization (L10n)",
         l10n_sub: "Selected open-source and commercial media software localized for Turkish users.",
@@ -731,7 +789,7 @@
         l10n_tmdb: "Core platform and system localization contributor for The Movie Database.",
         l10n_action: "UI optimization and technical terminology refinement for the Turkish market.",
         support_title: "Support Independent Freeware",
-        support_desc: "All BengiSoftware apps are free and ad-free. If MKV Extractor Pro or XVault saved you time, consider buying me a coffee to support future updates.",
+        support_desc: "All BengiSoftware apps are free and ad-free. If MKV Extractor Pro, XVault, or IG Downloader Pro saved you time, consider buying me a coffee to support future updates.",
         support_btn: "Buy Me A Coffee",
         dl_word: "downloads"
       },
@@ -759,6 +817,10 @@
         xv_f1: "Otomatik tekilleştirme ile orijinal çözünürlükte medya arşivleme",
         xv_f2: "Duraklat/devam et kuyruğu ve tam JSON üstveri yedeği",
         xv_f3: "Tarayıcınızda %100 yerel çalışır — harici sunucu kullanmaz",
+        ig_desc: "Instagram'dan orijinal çözünürlükte fotoğraf, MP4 video, Reels, Hikaye, Öne Çıkanlar ve çoklu gönderileri tekil veya toplu indiren Chrome Manifest V3 eklentisi.",
+        ig_f1: "Tek tıkla tekli, çoklu, Reels, Hikaye ve tüm profil / Kaydedilenler toplu indirme",
+        ig_f2: "Doğrudan Klasöre Yazma (çakışmasız), canlı Yan Panel ve kaldığı yerden devam",
+        ig_f3: "Otomatik tekilleştirme, Türkçe/İngilizce arayüz ve %100 yerel gizli çalışma",
         btn_download_chrome: "Eklentiyi İndir",
         l10n_title: "Teknik Yerelleştirme (L10n)",
         l10n_sub: "Türkçe kullanıcılar için yerelleştirilen öne çıkan açık kaynak ve medya yazılımları.",
@@ -766,14 +828,14 @@
         l10n_tmdb: "The Movie Database için çekirdek platform ve sistem yerelleştirme katkıcısı.",
         l10n_action: "Türkiye pazarı için arayüz optimizasyonu ve teknik terim düzenlemeleri.",
         support_title: "Bağımsız Ücretsiz Yazılımları Destekleyin",
-        support_desc: "Tüm BengiSoftware uygulamaları ücretsiz ve reklamsızdır. MKV Extractor Pro veya XVault size zaman kazandırdıysa yeni güncellemeler için destek olabilirsiniz.",
+        support_desc: "Tüm BengiSoftware uygulamaları ücretsiz ve reklamsızdır. MKV Extractor Pro, XVault veya IG Downloader Pro size zaman kazandırdıysa yeni güncellemeler için destek olabilirsiniz.",
         support_btn: "Kahve Ismarla",
         dl_word: "indirme"
       }
     };
 
     let currentLang = (navigator.language || "en").toLowerCase().startsWith("tr") ? "tr" : "en";
-    let statsCache = { mkvDl: 96, xvDl: 23 };
+    let statsCache = { mkvDl: 96, xvDl: 23, igDl: 4 };
 
     function applyLang(lang) {
       currentLang = lang;
@@ -786,6 +848,7 @@
       document.getElementById("langToggle").textContent = lang === "en" ? "TR" : "EN";
       document.getElementById("mkv-downloads").textContent = `${statsCache.mkvDl} ${dict.dl_word}`;
       document.getElementById("xv-downloads").textContent = `${statsCache.xvDl} ${dict.dl_word}`;
+      document.getElementById("ig-downloads").textContent = `${statsCache.igDl} ${dict.dl_word}`;
     }
 
     const themeBtn = document.getElementById("themeToggle");
@@ -830,7 +893,7 @@
               sum + (r.assets || []).reduce((s, a) => s + (a.download_count || 0), 0), 0);
             statsCache[cacheKey] = total;
             document.getElementById(dlEl).textContent = `${total} ${i18n[currentLang].dl_word}`;
-            document.getElementById("totalDownloads").textContent = `${statsCache.mkvDl + statsCache.xvDl}+`;
+            document.getElementById("totalDownloads").textContent = `${statsCache.mkvDl + statsCache.xvDl + statsCache.igDl}+`;
           }
         }
       } catch {
@@ -840,6 +903,7 @@
 
     loadRepoStats("mkv-extractor-pro", "mkv-version", "mkv-downloads", "mkv-stars", "mkvDl");
     loadRepoStats("XVault", "xv-version", "xv-downloads", "xv-stars", "xvDl");
+    loadRepoStats("IG-Downloader-Pro", "ig-version", "ig-downloads", "ig-stars", "igDl");
   </script>
 </body>
 </html>
